@@ -1,0 +1,46 @@
+---
+// 写真 + キャプションを横に並べる（ラボライフで使用）
+import { t, type Lang } from '@/i18n/config';
+import type { Photo } from '@/data/lablife';
+import Picture from './Picture.astro';
+
+interface Props {
+  lang: Lang;
+  photos: Photo[];
+}
+
+const { lang, photos } = Astro.props;
+---
+
+<ul class="grid">
+  {
+    photos.map((photo) => (
+      <li>
+        <figure>
+          <Picture lang={lang} src={photo.src} alt={t(photo.caption, lang)} />
+          <figcaption>{t(photo.caption, lang)}</figcaption>
+        </figure>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption {
+    margin-top: 0.4rem;
+    font-size: 0.9rem;
+    color: var(--color-text-sub);
+  }
+</style>

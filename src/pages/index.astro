@@ -1,0 +1,19 @@
+---
+// サイトのトップ（/）に来た人を日本語版（/ja/）へ送る。
+import { DEFAULT_LANG, href } from '@/i18n/config';
+
+const target = href(DEFAULT_LANG);
+---
+
+<!doctype html>
+<html lang={DEFAULT_LANG}>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <title>Redirecting…</title>
+  </head>
+  <body>
+    <a href={target}>{target}</a>
+  </body>
+</html>

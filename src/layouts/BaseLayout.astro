@@ -1,0 +1,41 @@
+---
+// 全ページの土台。<head>、ヘッダー、ページ見出し、フッターをまとめる。
+// 各ページは <BaseLayout> の中に本文だけを書けばよい。
+import '@/styles/global.css';
+import { t, type Lang } from '@/i18n/config';
+import { SITE } from '@/data/site';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import PageHeading from '@/components/PageHeading.astro';
+
+interface Props {
+  lang: Lang;
+  /** ページ名。指定するとタブのタイトルと青い帯の見出しに使われる。Home は指定しない。 */
+  title?: string;
+  /** メニューで強調する項目（NAV の path）。 */
+  current: string;
+  /** このページのパス（言語部分を除く）。省略時は current と同じ。 */
+  pagePath?: string;
+}
+
+const { lang, title, current, pagePath = current } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={t(SITE.description, lang)} />
+  </head>
+  <body>
+    <Header lang={lang} current={current} pagePath={pagePath} />
+    <main>
+      {title && <PageHeading title={title} />}
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

@@ -1,0 +1,81 @@
+---
+// 言語切替のドロップダウン。同じページの別言語版へ移動する。JavaScript なしで動く。
+import { LOCALES, LANG_LABELS, href, type Lang } from '@/i18n/config';
+
+interface Props {
+  lang: Lang;
+  pagePath: string;
+}
+
+const { lang, pagePath } = Astro.props;
+---
+
+<details class="picker">
+  <summary>Language</summary>
+  <ul>
+    {
+      LOCALES.map((code) => (
+        <li>
+          <a href={href(code, pagePath)} lang={code} aria-current={code === lang ? 'true' : undefined}>
+            {LANG_LABELS[code]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</details>
+
+<style>
+  .picker {
+    position: relative;
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    user-select: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: '▾';
+    margin-left: 0.4rem;
+    font-size: 0.8em;
+  }
+
+  ul {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 4px);
+    z-index: 10;
+    min-width: 8rem;
+    margin: 0;
+    padding: 0.25rem 0;
+    list-style: none;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  a {
+    display: block;
+    padding: 0.35rem 0.9rem;
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  a:hover {
+    background: var(--color-primary-light);
+  }
+
+  a[aria-current='true'] {
+    color: var(--color-primary);
+    font-weight: 700;
+  }
+</style>

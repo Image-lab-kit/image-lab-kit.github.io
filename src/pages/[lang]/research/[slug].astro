@@ -1,0 +1,85 @@
+---
+// Research（詳細）。src/data/research/ のテーマ1件につき1ページ自動で作られる。
+import { LOCALES, href, t, type Lang } from '@/i18n/config';
+import { UI } from '@/i18n/ui';
+import { RESEARCH, type ResearchTopic } from '@/data/research';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Picture from '@/components/Picture.astro';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) =>
+    RESEARCH.map((topic) => ({ params: { lang, slug: topic.slug }, props: { topic } })),
+  );
+}
+
+interface Props {
+  topic: ResearchTopic;
+}
+
+const lang = Astro.params.lang as Lang;
+const { topic } = Astro.props;
+const title = `${t(UI.headingResearch, lang)}：${t(topic.title, lang)}`;
+---
+
+<BaseLayout lang={lang} title={title} current="research" pagePath={`research/${topic.slug}`}>
+  <section class="section">
+    <div class="container overview">
+      <div>
+        <h2 class="section-title">{t(UI.researchOverview, lang)}</h2>
+        {topic.overview.map((paragraph) => <p>{t(paragraph, lang)}</p>)}
+      </div>
+      <Picture lang={lang} src={topic.image} alt={t(topic.title, lang)} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{t(UI.researchThemes, lang)}</h2>
+      <ul>
+        {topic.themes.map((item) => <li>{t(item, lang)}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {
+    topic.partners.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">{t(UI.researchPartners, lang)}</h2>
+          <ul>
+            {topic.partners.map((item) => (
+              <li>{t(item, lang)}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <div class="container back">
+    <a href={href(lang, 'research')}>← {t(UI.researchBack, lang)}</a>
+  </div>
+</BaseLayout>
+
+<style>
+  .overview {
+    display: grid;
+    grid-template-columns: 1fr 280px;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  .back {
+    padding-block: 1rem;
+  }
+
+  @media (max-width: 640px) {
+    .overview {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

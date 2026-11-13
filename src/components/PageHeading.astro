@@ -1,0 +1,27 @@
+---
+// ヘッダー直下の青い帯のページ見出し（Home 以外で使用）
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<div class="heading">
+  <div class="container">
+    <h1>{title}</h1>
+  </div>
+</div>
+
+<style>
+  .heading {
+    background: var(--color-primary);
+    color: #fff;
+    padding-block: 2rem;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+</style>

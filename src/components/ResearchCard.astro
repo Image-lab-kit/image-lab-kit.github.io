@@ -1,0 +1,66 @@
+---
+// 研究内容一覧の1件ぶん（画像 + テーマ名 + 1行説明）。クリックで詳細ページへ。
+import { href, t, type Lang } from '@/i18n/config';
+import { UI } from '@/i18n/ui';
+import type { ResearchTopic } from '@/data/research';
+import Picture from './Picture.astro';
+
+interface Props {
+  lang: Lang;
+  topic: ResearchTopic;
+}
+
+const { lang, topic } = Astro.props;
+---
+
+<a class="card" href={href(lang, `research/${topic.slug}`)}>
+  <div class="thumb">
+    <Picture lang={lang} src={topic.image} alt={t(topic.title, lang)} />
+  </div>
+  <div class="body">
+    <h2>{t(topic.title, lang)}</h2>
+    <p>{t(topic.summary, lang)}</p>
+    <span class="more">{t(UI.researchMore, lang)} →</span>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    padding: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    color: var(--color-text);
+    text-decoration: none;
+    transition: border-color 0.15s, background 0.15s;
+  }
+
+  .card:hover {
+    border-color: var(--color-primary);
+    background: var(--color-primary-light);
+  }
+
+  h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.25rem;
+  }
+
+  p {
+    margin: 0 0 0.5rem;
+    color: var(--color-text-sub);
+  }
+
+  .more {
+    color: var(--color-primary);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 560px) {
+    .card {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,43 @@
+---
+// 画像を表示する。src が未設定のときは「画像準備中」の枠を出す。
+import { asset, t, type Lang } from '@/i18n/config';
+import { UI } from '@/i18n/ui';
+
+interface Props {
+  lang: Lang;
+  src?: string;
+  alt: string;
+  /** 縦横比。例: '4 / 3' */
+  ratio?: string;
+}
+
+const { lang, src, alt, ratio = '4 / 3' } = Astro.props;
+---
+
+{
+  src ? (
+    <img class="pic" src={asset(src)} alt={alt} loading="lazy" style={`aspect-ratio: ${ratio}`} />
+  ) : (
+    <div class="pic placeholder" role="img" aria-label={alt} style={`aspect-ratio: ${ratio}`}>
+      {t(UI.imagePreparing, lang)}
+    </div>
+  )
+}
+
+<style>
+  .pic {
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg-sub);
+    border: 1px dashed var(--color-border);
+    color: var(--color-text-sub);
+    font-size: 0.85rem;
+  }
+</style>

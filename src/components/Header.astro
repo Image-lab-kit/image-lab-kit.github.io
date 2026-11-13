@@ -1,0 +1,91 @@
+---
+// 全ページ共通のヘッダー（研究室名 + メニュー + 言語切替）
+import { href, type Lang } from '@/i18n/config';
+import { SITE, NAV } from '@/data/site';
+import LanguagePicker from './LanguagePicker.astro';
+
+interface Props {
+  lang: Lang;
+  /** 現在のページ（NAV の path と同じ値）。メニューの強調表示に使う。 */
+  current: string;
+  /** 言語切替で同じページに移動するためのパス。例: 'research/robot' */
+  pagePath: string;
+}
+
+const { lang, current, pagePath } = Astro.props;
+---
+
+<header class="header">
+  <div class="container inner">
+    <a class="brand" href={href(lang)}>{SITE.name}</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {
+          NAV.map((item) => (
+            <li>
+              <a href={href(lang, item.path)} aria-current={item.path === current ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <LanguagePicker lang={lang} pagePath={pagePath} />
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.75rem;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--color-primary-dark);
+    text-decoration: none;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  li a {
+    display: block;
+    padding: 0.25rem 0;
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+
+  li a:hover,
+  li a[aria-current='page'] {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+  }
+</style>

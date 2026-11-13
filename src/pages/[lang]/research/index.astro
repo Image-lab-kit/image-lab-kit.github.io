@@ -1,0 +1,27 @@
+---
+// Research（一覧）。内容は src/data/research/ を編集する。
+import { langPaths, t, type Lang } from '@/i18n/config';
+import { UI } from '@/i18n/ui';
+import { RESEARCH } from '@/data/research';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ResearchCard from '@/components/ResearchCard.astro';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+---
+
+<BaseLayout lang={lang} title={t(UI.headingResearch, lang)} current="research">
+  <section class="section">
+    <div class="container list">
+      {RESEARCH.map((topic) => <ResearchCard lang={lang} topic={topic} />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .list {
+    display: grid;
+    gap: 1.25rem;
+  }
+</style>

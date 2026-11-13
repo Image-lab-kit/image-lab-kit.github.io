@@ -1,0 +1,71 @@
+---
+// Lab Life。内容は src/data/lablife.ts を編集する。
+import { langPaths, t, type Lang } from '@/i18n/config';
+import { UI } from '@/i18n/ui';
+import { DAILY, EVENTS, COMMENTS } from '@/data/lablife';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import PhotoGrid from '@/components/PhotoGrid.astro';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+---
+
+<BaseLayout lang={lang} title={t(UI.headingLabLife, lang)} current="lablife">
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{t(UI.lifeDaily, lang)}</h2>
+      <PhotoGrid lang={lang} photos={DAILY} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{t(UI.lifeEvents, lang)}</h2>
+      <PhotoGrid lang={lang} photos={EVENTS} />
+    </div>
+  </section>
+
+  {
+    COMMENTS.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">{t(UI.lifeComments, lang)}</h2>
+          <ul class="comments">
+            {COMMENTS.map((comment) => (
+              <li>
+                <p>{t(comment.text, lang)}</p>
+                <p class="by">— {t(comment.by, lang)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .comments {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .comments li {
+    padding: 1rem 1.25rem;
+    background: var(--color-bg-sub);
+    border-radius: var(--radius);
+  }
+
+  .comments p {
+    margin: 0;
+  }
+
+  .by {
+    margin-top: 0.25rem;
+    color: var(--color-text-sub);
+    font-size: 0.9rem;
+  }
+</style>

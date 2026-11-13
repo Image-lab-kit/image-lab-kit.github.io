@@ -1,0 +1,59 @@
+---
+// Home。内容は src/data/home.ts を編集する。
+import { asset, langPaths, t, type Lang } from '@/i18n/config';
+import { UI } from '@/i18n/ui';
+import { HOME } from '@/data/home';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const { banner, description, slides } = HOME;
+---
+
+<BaseLayout lang={lang} current="">
+  <img
+    class="banner"
+    src={asset(banner.src)}
+    alt={banner.alt}
+    width={banner.width}
+    height={banner.height}
+  />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{t(UI.homeAbout, lang)}</h2>
+      {description.map((paragraph) => <p>{t(paragraph, lang)}</p>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{t(UI.homeSlides, lang)}</h2>
+      {slides === null && <p class="muted">{t(UI.preparing, lang)}</p>}
+      {slides?.type === 'image' && <img src={asset(slides.src)} alt={t(UI.homeSlides, lang)} />}
+      {
+        slides?.type === 'pdf' && (
+          <iframe class="slides" src={asset(slides.src)} title={t(UI.homeSlides, lang)} />
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .banner {
+    width: 100%;
+  }
+
+  p {
+    margin: 0 0 1rem;
+  }
+
+  .slides {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+</style>

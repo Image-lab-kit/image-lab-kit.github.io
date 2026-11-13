@@ -1,0 +1,66 @@
+---
+// 全ページ共通のフッター（研究室名 / アクセス / 連絡先）。内容は src/data/site.ts。
+import { t, type Lang } from '@/i18n/config';
+import { UI } from '@/i18n/ui';
+import { SITE, FOOTER } from '@/data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<footer class="footer">
+  <div class="container cols">
+    <div>
+      <p class="name">{SITE.name}</p>
+    </div>
+    <div>
+      <h2>{t(UI.footerAccess, lang)}</h2>
+      <ul>
+        {FOOTER.access.map((line) => <li>{t(line, lang)}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>{t(UI.footerContact, lang)}</h2>
+      <ul>
+        {FOOTER.contact.map((line) => <li>{t(line, lang)}</li>)}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--color-footer-bg);
+    color: var(--color-text-sub);
+    font-size: 0.9rem;
+    padding-block: 2rem;
+    margin-top: 2rem;
+  }
+
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .name {
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-text);
+  }
+
+  h2 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 0.25rem;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+</style>

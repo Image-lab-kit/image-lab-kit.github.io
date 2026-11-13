@@ -1,0 +1,30 @@
+import type { Localized } from '@/i18n/config';
+
+// サイト全体で共通の情報（研究室名・メニュー・フッター）。
+
+export const SITE = {
+  /** 研究室名（ヘッダー・フッター・ブラウザのタブに表示） */
+  name: 'Visual Information Laboratory',
+  /** 検索結果などに出る説明文 */
+  description: {
+    ja: '信号・画像処理、パターン認識、コンピュータービジョン、ディープラーニングにより視覚情報を扱う研究室です。',
+  } as Localized,
+};
+
+/** ヘッダーのメニュー。ラベルは全言語で英語・1文字目大文字。path は URL の一部。 */
+export const NAV = [
+  { label: 'Home', path: '' },
+  { label: 'Research', path: 'research' },
+  { label: 'Members', path: 'members' },
+  { label: 'Lab Life', path: 'lablife' },
+] as const;
+
+/** フッター。TODO: 部屋名と連絡先は先生に確認して差し替える。 */
+export const FOOTER = {
+  access: [
+    { ja: '○○室' },
+    { ja: '○○室' },
+    { ja: '○○室' },
+  ] as Localized[],
+  contact: [{ ja: '（確認中）' }] as Localized[],
+};

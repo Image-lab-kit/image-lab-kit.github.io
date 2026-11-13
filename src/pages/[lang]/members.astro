@@ -1,0 +1,77 @@
+---
+// Members。内容は src/data/members.ts を編集する。
+import { langPaths, t, type Lang } from '@/i18n/config';
+import { UI } from '@/i18n/ui';
+import { ADVISORS, STUDENTS, ALUMNI_CAREERS } from '@/data/members';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = langPaths;
+
+const lang = Astro.params.lang as Lang;
+const grades = STUDENTS.filter((group) => group.members.length > 0);
+---
+
+<BaseLayout lang={lang} title={t(UI.headingMembers, lang)} current="members">
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">{t(UI.membersAdvisors, lang)}</h2>
+      <ul class="people">
+        {
+          ADVISORS.map((person) => (
+            <li>
+              {person.role && <span class="role">{t(person.role, lang)}</span>}
+              {t(person.name, lang)}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {
+    grades.map((group) => (
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">{group.grade}</h2>
+          <ul class="people">
+            {group.members.map((person) => (
+              <li>{t(person.name, lang)}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    ))
+  }
+
+  {
+    ALUMNI_CAREERS.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">{t(UI.membersAlumni, lang)}</h2>
+          <ul class="people">
+            {ALUMNI_CAREERS.map((company) => (
+              <li>{t(company, lang)}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .people {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+    padding: 0;
+  }
+
+  .role {
+    display: inline-block;
+    margin-right: 0.75rem;
+    color: var(--color-text-sub);
+    font-size: 0.9rem;
+  }
+</style>
