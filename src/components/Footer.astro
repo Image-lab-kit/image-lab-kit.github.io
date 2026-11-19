@@ -17,15 +17,15 @@ const { lang } = Astro.props;
       <p class="name">{SITE.name}</p>
     </div>
     <div>
-      <h2>{t(UI.footerAccess, lang)}</h2>
-      <ul>
-        {FOOTER.access.map((line) => <li>{t(line, lang)}</li>)}
-      </ul>
-    </div>
-    <div>
       <h2>{t(UI.footerContact, lang)}</h2>
       <ul>
         {FOOTER.contact.map((line) => <li>{t(line, lang)}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2>{t(UI.footerAccess, lang)}</h2>
+      <ul class="access">
+        {FOOTER.access.map((line) => <li>{t(line, lang)}</li>)}
       </ul>
     </div>
   </div>
@@ -62,5 +62,9 @@ const { lang } = Astro.props;
   ul {
     list-style: none;
     padding: 0;
+  }
+
+  .access li + li {
+    padding-left: 1em;
   }
 </style>
