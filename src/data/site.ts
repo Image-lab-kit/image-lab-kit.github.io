@@ -21,14 +21,14 @@ export const NAV = [
 
 /** フッター。TODO: 部屋名と連絡先は先生に確認して差し替える。 */
 export const FOOTER = {
+  contact: [
+    { ja: '杜 偉薇 准教授' },
+    { ja: 'duweiwei@kit.ac.jp' },
+  ] as Localized[],
   access: [
     { ja: '〒606−8585 京都市左京区松ヶ崎橋上町7号館'},
     { ja: '305室(教員室)' },
     { ja: '303室' },
     { ja: '306室' },
   ] as Localized[],
-  contact: [
-  { ja: '杜 偉薇 准教授' },
-  { ja: 'mail:duweiwei@kit.ac.jp' },
-] as Localized[],
 };
