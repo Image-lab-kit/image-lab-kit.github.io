@@ -54,7 +54,11 @@ export const STUDENTS: { grade: string; members: Member[] }[] = [
 
 /** 卒業生の進路（一部）。社名を並べる。 */
 export const ALUMNI_CAREERS: Localized[] = [
-  { ja: '（社名）' },
-  { ja: '（社名）' },
-  { ja: '（社名）' },
+  { ja: 'クボタ' },
+  { ja: 'ソニー' },
+  { ja: 'NTTドコモ' },
+  { ja: 'SCREEN' },
+  { ja: 'トヨタ' },
+  { ja: 'オプテックス' },
+  { ja: 'スクエアエニックス' }
 ];

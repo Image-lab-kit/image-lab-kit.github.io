@@ -14,7 +14,7 @@ const topic: ResearchTopic = {
     { ja: 'Attention map を用いた眼底画像における実年齢推定の関連領域の検討' },
     { ja: 'NAT-Unet を用いた眼底画像のOD および OCの分割' }
   ],
-  partners: [{ ja: '（ここに共同研究先を書く）' }],
+  partners: [],
 };
 
 export default topic;

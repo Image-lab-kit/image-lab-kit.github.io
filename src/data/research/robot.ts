@@ -10,7 +10,7 @@ const topic: ResearchTopic = {
     { ja: 'ロボットアームによる左官作業のための塗り付け領域認識システムの開発' },
     { ja: '左官職人の視野と鏝さばきに基づく深層予測学習を用いた縦塗り動作の自動生成'}
   ],
-  partners: [{ ja: '（ここに共同研究先を書く）' }],
+  partners: [],
 };
 
 export default topic;

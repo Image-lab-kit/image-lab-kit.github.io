@@ -14,7 +14,7 @@ const topic: ResearchTopic = {
     { ja: '絵画向け室内レイアウト推定における構造線と疑似絵画の活用' },
     { ja: 'スタイル変換を用いたパッチ重み付け型TransformerによるImage Outpainting' }
   ],
-  partners: [{ ja: '（ここに共同研究先を書く）' }],
+  partners: [],
 };
 
 export default topic;

@@ -48,7 +48,7 @@ const grades = STUDENTS.filter((group) => group.members.length > 0);
       <section class="section">
         <div class="container">
           <h2 class="section-title">{t(UI.membersAlumni, lang)}</h2>
-          <ul class="people">
+          <ul class="people alumni">
             {ALUMNI_CAREERS.map((company) => (
               <li>{t(company, lang)}</li>
             ))}
@@ -66,6 +66,12 @@ const grades = STUDENTS.filter((group) => group.members.length > 0);
     gap: 0.5rem;
     list-style: none;
     padding: 0;
+  }
+
+  .alumni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 2.5rem;
   }
 
   .role {
