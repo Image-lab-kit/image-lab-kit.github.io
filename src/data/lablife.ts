@@ -13,15 +13,39 @@ export interface Photo {
 
 /** 普段の研究室（写真 + ひとことコメント） */
 export const DAILY: Photo[] = [
-  { src: 'images/lablife/daily/photo1.jpg', caption: { ja: '週に1回チームごとにミーティングを行います。' } },
-  { src: 'images/lablife/daily/photo2.jpg', caption: { ja: '週に1回勉強会があります。B4と院生で分かれて行います。' } },
-  { src: 'images/lablife/daily/photo3.jpg', caption: { ja: 'ここでみんなで話したりゲームしたりします。' } },
+  {
+    src: 'images/lablife/daily/photo1.jpg',
+    caption: {
+      ja: '週に1回チームごとにミーティングを行います。',
+      en: 'Each team holds a meeting once a week.',
+    },
+  },
+  {
+    src: 'images/lablife/daily/photo2.jpg',
+    caption: {
+      ja: '週に1回勉強会があります。B4と院生で分かれて行います。',
+      en: 'We hold a weekly study session, with separate groups for fourth-year undergraduates and graduate students.',
+    },
+  },
+  {
+    src: 'images/lablife/daily/photo3.jpg',
+    caption: {
+      ja: 'ここでみんなで話したりゲームしたりします。',
+      en: 'This is where we hang out, chat, and play games together.',
+    },
+  },
 ];
 
 /** イベント。TODO: 3枚目がほしい。 */
 export const EVENTS: Photo[] = [
-  { src: 'images/lablife/events/event1.jpg', caption: { ja: '和歌山旅行' } },
-  { src: 'images/lablife/events/event2.jpg', caption: { ja: '淡路島ドライブ' } },
+  {
+    src: 'images/lablife/events/event1.jpg',
+    caption: { ja: '和歌山旅行', en: 'Trip to Wakayama' },
+  },
+  {
+    src: 'images/lablife/events/event2.jpg',
+    caption: { ja: '淡路島ドライブ', en: 'Drive to Awaji Island' },
+  },
 ];
 
 /** メンバーからのコメント。空配列 [] の間は見出しごと表示されない。 */
