@@ -8,6 +8,7 @@ export const SITE = {
   /** 検索結果などに出る説明文 */
   description: {
     ja: '信号・画像処理、パターン認識、コンピュータービジョン、ディープラーニングにより視覚情報を扱う研究室です。',
+    en: 'We work with visual information through signal and image processing, pattern recognition, computer vision, and deep learning.',
   } as Localized,
 };
 
@@ -22,13 +23,13 @@ export const NAV = [
 /** フッター。TODO: 部屋名と連絡先は先生に確認して差し替える。 */
 export const FOOTER = {
   contact: [
-    { ja: '杜 偉薇 准教授' },
+    { ja: '杜 偉薇 准教授', en: 'Du Weiwei' },
     { ja: 'duweiwei@kit.ac.jp' },
   ] as Localized[],
   access: [
-    { ja: '〒606−8585 京都市左京区松ヶ崎橋上町7号館'},
-    { ja: '305室(教員室)' },
-    { ja: '303室' },
-    { ja: '306室' },
+    { ja: '〒606−8585 京都市左京区松ヶ崎橋上町7号館', en: 'Building 7, Hashikami-cho, Matsugasaki, Sakyo-ku, Kyoto 606-8585 JAPAN'},
+    { ja: '305室(教員室)', en:'Room 305 (Faculty Office)' },
+    { ja: '303室', en:'Room 303' },
+    { ja: '306室', en:'Room 306' },
   ] as Localized[],
 };
