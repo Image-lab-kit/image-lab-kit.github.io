@@ -20,8 +20,8 @@ export const DAILY: Photo[] = [
 
 /** イベント。TODO: 3枚目がほしい。 */
 export const EVENTS: Photo[] = [
-  { src: 'images/lablife/events/event1.jpg', caption: { ja: '（イベント名）' } },
-  { src: 'images/lablife/events/event2.jpg', caption: { ja: '淡路島' } },
+  { src: 'images/lablife/events/event1.jpg', caption: { ja: '和歌山旅行' } },
+  { src: 'images/lablife/events/event2.jpg', caption: { ja: '淡路島ドライブ' } },
 ];
 
 /** メンバーからのコメント。空配列 [] の間は見出しごと表示されない。 */
