@@ -5,7 +5,7 @@ import { defineConfig } from 'astro/config';
 //   base: サブフォルダで公開する場合のパス（例: GitHub Pages なら '/リポジトリ名'）
 //         ドメイン直下で公開する場合は '/' のまま
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://image-lab-kit.github.io',
   base: '/',
   trailingSlash: 'always',
 });
