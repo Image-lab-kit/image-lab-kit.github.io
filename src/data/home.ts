@@ -5,10 +5,10 @@ import type { Localized } from '@/i18n/config';
 export const HOME = {
   /** トップのバナー画像（public/ からのパス） */
   banner: {
-    src: 'images/banner.png',
+    src: 'images/banner.jpg',
     alt: 'Visual Information Laboratory',
-    width: 2172,
-    height: 724,
+    width: 1920,
+    height: 640,
   },
 
   /** 研究の説明文。段落ごとに1要素。 */

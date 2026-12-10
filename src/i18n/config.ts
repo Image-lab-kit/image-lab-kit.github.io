@@ -1,6 +1,6 @@
 // 多言語対応の土台。言語を増やすときは LOCALES と LANG_LABELS に1行ずつ足す。
 
-export const LOCALES = ['ja', 'en', 'zh'] as const;
+export const LOCALES = ['ja', 'en'] as const;
 export type Lang = (typeof LOCALES)[number];
 
 export const DEFAULT_LANG: Lang = 'ja';
@@ -9,7 +9,6 @@ export const DEFAULT_LANG: Lang = 'ja';
 export const LANG_LABELS: Record<Lang, string> = {
   ja: '日本語',
   en: 'English',
-  zh: '中文',
 };
 
 /**

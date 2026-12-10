@@ -1,7 +1,7 @@
 import type { Localized } from '@/i18n/config';
 
 // メンバー情報。年度が変わったらこのファイルだけ更新する。
-// 名前はフルネームで書く。英語・中国語表記があれば { ja: '...', en: '...', zh: '...' } と足す。
+// 名前はフルネームで書く。英語表記があれば { ja: '...', en: '...' } と足す。
 
 export interface Member {
   name: Localized;

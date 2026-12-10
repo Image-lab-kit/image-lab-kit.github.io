@@ -16,8 +16,8 @@ export const DAILY: Photo[] = [
   {
     src: 'images/lablife/daily/photo1.jpg',
     caption: {
-      ja: '週に1回チームごとにミーティングを行います。',
-      en: 'Each team holds a meeting once a week.',
+      ja: 'このような環境で研究を行っています。',
+      en: 'This is where we do our research.',
     },
   },
   {
