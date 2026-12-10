@@ -1,6 +1,6 @@
 # 研究室Webサイト
 
-Visual Information Laboratory のWebサイト。[Astro](https://astro.build/) で作った静的サイトで、日本語・英語・中国語の3言語に対応している。
+Visual Information Laboratory のWebサイト。[Astro](https://astro.build/) で作った静的サイトで、日本語・英語の2言語に対応している。
 
 ## はじめかた
 
