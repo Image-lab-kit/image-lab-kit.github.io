@@ -19,7 +19,8 @@ interface Props {
 }
 
 const { lang, title, current, pagePath = current } = Astro.props;
-const pageTitle = title ? `${title} | ${SITE.name}` : SITE.name;
+const siteTitle = t(SITE.title, lang);
+const pageTitle = title ? `${title} | ${siteTitle}` : siteTitle;
 ---
 
 <!doctype html>
