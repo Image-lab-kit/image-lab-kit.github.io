@@ -1,0 +1,17 @@
+[
+  { "id": "du-weiwei", "name": { "ja": "杜 偉薇", "en": "Du Weiwei" }, "category": "faculty", "role": { "ja": "准教授", "en": "Associate Professor" }, "status": "active", "order": 1 },
+  { "id": "md-sahiqur-rahman", "name": { "ja": "Md Sahiqur Rahman" }, "category": "D", "field": "medical", "status": "active", "order": 1 },
+  { "id": "ikeda-hiroshi", "name": { "ja": "池田 絢", "en": "Ikeda Hiroshi" }, "category": "M2", "field": "image-painting", "status": "active", "order": 1 },
+  { "id": "okon-shunsuke", "name": { "ja": "大紺 俊介", "en": "Okon Shunsuke" }, "category": "M2", "field": "medical", "status": "active", "order": 2 },
+  { "id": "fang-wei", "name": { "ja": "Fang Wei" }, "category": "M2", "field": "medical", "status": "active", "order": 3 },
+  { "id": "rada-chiamjinnawat", "name": { "ja": "Rada Chiamjinnawat" }, "category": "M2", "field": "compound", "status": "active", "order": 4 },
+  { "id": "fujimura-kairi", "name": { "ja": "藤村 快吏", "en": "Fujimura Kairi" }, "category": "M1", "field": "robot", "status": "active", "order": 1 },
+  { "id": "iimura-keitaro", "name": { "ja": "飯村 圭太郎", "en": "Iimura Keitaro" }, "category": "M1", "field": "image-painting", "status": "active", "order": 2 },
+  { "id": "barlykov-beket", "name": { "ja": "Barlykov Beket" }, "category": "M1", "field": "medical", "status": "active", "order": 3 },
+  { "id": "sun-junbo", "name": { "ja": "Sun Junbo" }, "category": "M1", "field": "robot", "status": "active", "order": 4 },
+  { "id": "horita-kotaro", "name": { "ja": "堀田 幸太郎", "en": "Horita Kotaro" }, "category": "B4", "field": "medical", "status": "active", "order": 1 },
+  { "id": "tanaka-kanae", "name": { "ja": "田中 奏絵", "en": "Tanaka Kanae" }, "category": "B4", "field": "robot", "status": "active", "order": 2 },
+  { "id": "okawa-shoya", "name": { "ja": "大川 翔也", "en": "Okawa Shoya" }, "category": "B4", "field": "robot",  "status": "active", "order": 3 },
+  { "id": "mizuno-hiroto", "name": { "ja": "水野 皓士", "en": "Mizuno Hiroto" }, "category": "B4", "field": "image-painting", "status": "active", "order": 4 },
+  { "id": "nishiyama-chiharu", "name": { "ja": "西山 千陽", "en": "Nishiyama Chiharu" }, "category": "B4", "field": "medical", "status": "active", "order": 5 }
+]
