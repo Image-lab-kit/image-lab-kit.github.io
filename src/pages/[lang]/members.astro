@@ -2,53 +2,69 @@
 // Members。内容は src/data/members.ts を編集する。
 import { langPaths, t, type Lang } from '@/i18n/config';
 import { UI } from '@/i18n/ui';
-import { ADVISORS, STUDENTS, ALUMNI_CAREERS } from '@/data/members';
+import { ADVISORS, STUDENTS, ALUMNI_CAREERS, type Field } from '@/data/members';
+import { RESEARCH } from '@/data/research';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
 export const getStaticPaths = langPaths;
 
 const lang = Astro.params.lang as Lang;
 const grades = STUDENTS.filter((group) => group.members.length > 0);
+
+// タグの文字は、研究テーマのタイトルをそのまま使う
+function fieldLabel(field: Field): string {
+  const topic = RESEARCH.find((item) => item.slug === field);
+  return topic ? t(topic.title, lang) : field;
+}
 ---
 
 <BaseLayout lang={lang} title={t(UI.headingMembers, lang)} current="members">
   <section class="section">
-    <div class="container">
-      <h2 class="section-title">{t(UI.membersAdvisors, lang)}</h2>
-      <ul class="people">
-        {
-          ADVISORS.map((person) => (
-            <li>
-              {person.role && <span class="role">{t(person.role, lang)}</span>}
-              {t(person.name, lang)}
-            </li>
-          ))
-        }
-      </ul>
+    <div class="container groups">
+      <div>
+        <h2 class="section-title">{t(UI.membersAdvisors, lang)}</h2>
+        <ul class="cards">
+          {
+            ADVISORS.map((person) => (
+              <li class="card">
+                <p class="name">{t(person.name, lang)}</p>
+                {person.role && <p class="sub">{t(person.role, lang)}</p>}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      {
+        grades.map((group) => (
+          <div>
+            <h2 class="section-title">{t(group.label, lang)}</h2>
+            <ul class="cards">
+              {group.members.map((person) => (
+                <li class="card">
+                  <p class="name">{t(person.name, lang)}</p>
+                  <p class="sub">{group.grade}</p>
+                  {person.field && (
+                    <span class:list={['tag', `tag-${person.field}`]}>
+                      {fieldLabel(person.field)}
+                    </span>
+                  )}
+                  {person.research && <p class="research">{t(person.research, lang)}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
     </div>
   </section>
-
-  {
-    grades.map((group) => (
-      <section class="section">
-        <div class="container">
-          <h2 class="section-title">{group.grade}</h2>
-          <ul class="people">
-            {group.members.map((person) => (
-              <li>{t(person.name, lang)}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    ))
-  }
 
   {
     ALUMNI_CAREERS.length > 0 && (
       <section class="section">
         <div class="container">
           <h2 class="section-title">{t(UI.membersAlumni, lang)}</h2>
-          <ul class="people alumni">
+          <ul class="alumni">
             {ALUMNI_CAREERS.map((company) => (
               <li>{t(company, lang)}</li>
             ))}
@@ -60,24 +76,78 @@ const grades = STUDENTS.filter((group) => group.members.length > 0);
 </BaseLayout>
 
 <style>
-  .people {
+  .groups {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
+    gap: 2.25rem;
+  }
+
+  /* 画面の幅に合わせて列の数が自動で変わる */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.75rem;
     list-style: none;
     padding: 0;
+  }
+
+  .card {
+    padding: 0.9rem 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    line-height: 1.5;
+  }
+
+  .card p {
+    margin: 0;
+  }
+
+  .name {
+    font-weight: 700;
+  }
+
+  .sub {
+    color: var(--color-text-sub);
+    font-size: 0.85rem;
+  }
+
+  .tag {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.1rem 0.65rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+  }
+
+  .tag-medical {
+    background: #dff3ea;
+    color: #1a6b4a;
+  }
+
+  .tag-image-painting {
+    background: #e9e6fb;
+    color: #4b3fa0;
+  }
+
+  .tag-compound {
+    background: #fbe3ea;
+    color: #9c2f52;
+  }
+
+  .tag-robot {
+    background: #fdebd0;
+    color: #8a4b00;
+  }
+
+  .card .research {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
   }
 
   .alumni {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 2.5rem;
-  }
-
-  .role {
-    display: inline-block;
-    margin-right: 0.75rem;
-    color: var(--color-text-sub);
-    font-size: 0.9rem;
+    list-style: none;
+    padding: 0;
   }
 </style>
