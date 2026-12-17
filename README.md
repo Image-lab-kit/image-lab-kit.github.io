@@ -18,5 +18,5 @@ npm run preview  # dist/ の内容を手元で確認
 git switch master
 git pull
 npm.cmd run admin
-これで　http://localhost:4322/ で直して「保存」し、最後に「公開」を押す。
 ```
+これで　http://localhost:4322/ で直して「保存」し、最後に「公開」を押す。
