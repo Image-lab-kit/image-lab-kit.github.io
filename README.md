@@ -2,7 +2,7 @@
 
 Visual Information Laboratory のWebサイト。[Astro](https://astro.build/) で作った静的サイトで、日本語・英語の2言語に対応している。
 
-公開サイト: https://image-lab-kit.github.io/
+公開サイト: https://image-lab-kit.github.io/ Google consoleにサイトマップを登録済み。
 
 ## はじめかた
 
