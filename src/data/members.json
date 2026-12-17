@@ -9,8 +9,8 @@
   { "id": "iimura-keitaro", "name": { "ja": "飯村 圭太郎", "en": "Iimura Keitaro" }, "category": "M1", "field": "image-painting", "status": "active", "order": 2 },
   { "id": "barlykov-beket", "name": { "ja": "Barlykov Beket" }, "category": "M1", "field": "medical", "status": "active", "order": 3 },
   { "id": "sun-junbo", "name": { "ja": "Sun Junbo" }, "category": "M1", "field": "robot", "status": "active", "order": 4 },
-  { "id": "tanaka-kanae", "name": { "ja": "田中 奏絵", "en": "Tanaka Kanae" }, "category": "B4", "field": "robot", "status": "active", "order": 1 },
-  { "id": "horita-kotaro", "name": { "ja": "堀田 幸太郎", "en": "Horita Kotaro" }, "category": "B4", "field": "medical", "status": "active", "order": 2 },
+  { "id": "horita-kotaro", "name": { "ja": "堀田 幸太郎", "en": "Horita Kotaro" }, "category": "B4", "field": "medical", "status": "active", "order": 1 },
+  { "id": "tanaka-kanae", "name": { "ja": "田中 奏絵", "en": "Tanaka Kanae" }, "category": "B4", "field": "robot", "status": "active", "order": 2 },
   { "id": "okawa-shoya", "name": { "ja": "大川 翔也", "en": "Okawa Shoya" }, "category": "B4", "field": "robot", "status": "active", "order": 3 },
   { "id": "mizuno-hiroto", "name": { "ja": "水野 皓士", "en": "Mizuno Hiroto" }, "category": "B4", "field": "image-painting", "status": "active", "order": 4 },
   { "id": "nishiyama-chiharu", "name": { "ja": "西山 千陽", "en": "Nishiyama Chiharu" }, "category": "B4", "field": "medical", "status": "active", "order": 5 }
