@@ -3,6 +3,7 @@
 import { createServer } from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
+import { PublishError, getChanges, publish } from './publish.mjs';
 
 const PORT = 4322;
 const PAGE = new URL('./index.html', import.meta.url);
@@ -119,6 +120,17 @@ async function readBody(req) {
 
 async function handleApi(req, path) {
   const members = await load();
+
+  // 公開
+  if (req.method === 'GET' && path === '/api/changes') {
+    return { changes: await getChanges(members) };
+  }
+  if (req.method === 'POST' && path === '/api/publish') {
+    await publish(load);
+    return { members: await load() };
+  }
+
+  // 一覧・追加
   if (req.method === 'GET' && path === '/api/members') return { members };
 
   if (req.method === 'POST' && path === '/api/members') {
@@ -129,6 +141,7 @@ async function handleApi(req, path) {
     return { members: next, id };
   }
 
+  // 修正・削除
   const id = decodeURIComponent(path.replace('/api/members/', ''));
   if (!members.some((m) => m.id === id)) {
     throw new InputError('この人のデータが見つかりません。ページを再読み込みしてください。');
@@ -169,12 +182,12 @@ const server = createServer(async (req, res) => {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
       return res.end(html);
     }
-    if (path.startsWith('/api/members')) {
+    if (path.startsWith('/api/')) {
       return sendJson(res, 200, await handleApi(req, path));
     }
     return sendJson(res, 404, { error: 'ページが見つかりません。' });
   } catch (error) {
-    if (error instanceof InputError) {
+    if (error instanceof InputError || error instanceof PublishError) {
       return sendJson(res, 400, { error: error.message, focus: error.focus });
     }
     console.error(error);

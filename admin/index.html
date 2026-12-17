@@ -43,6 +43,9 @@
     <header>
       <strong>研究室サイト メンバー管理</strong>
       <span>localhost:4322</span>
+      <div class="space"></div>
+      <span id="count"></span>
+      <button id="publish" class="primary" type="button">↑ 公開</button>
     </header>
 
     <div class="layout">
@@ -138,6 +141,17 @@
       </div>
     </dialog>
 
+    <dialog id="publishDialog">
+      <h2>この内容で公開しますか？</h2>
+      <p>公開すると、2〜3分後にサイトに反映されます。</p>
+      <div id="changes"></div>
+      <div class="buttons">
+        <span class="space"></span>
+        <button id="publishCancel" type="button">キャンセル</button>
+        <button id="publishGo" class="primary" type="button">公開する</button>
+      </div>
+    </dialog>
+
     <script>
       const $ = (id) => document.getElementById(id);
       const form = $('form');
@@ -181,6 +195,8 @@
         if (error.focus) inputs[error.focus].focus();
       }
 
+      // ---- 一覧 ----
+
       function addGroup(label, people) {
         if (people.length === 0) return;
         const heading = document.createElement('div');
@@ -201,12 +217,15 @@
       }
 
       function renderList() {
+        refreshCount();
         $('list').replaceChildren();
         for (const [category, label] of Object.entries(CATEGORY_LABELS)) {
           addGroup(label, members.filter((m) => m.category === category && m.status === 'active'));
         }
         addGroup('卒業（ページには非表示）', members.filter((m) => m.status === 'graduated'));
       }
+
+      // ---- 追加・修正 ----
 
       function toForm(member) {
         return {
@@ -298,6 +317,8 @@
         closeForm();
       });
 
+      // ---- 削除 ----
+
       $('remove').addEventListener('click', () => {
         const member = members.find((m) => m.id === currentId);
         $('dialogTitle').textContent = `${member.name.ja} を削除しますか？`;
@@ -334,6 +355,78 @@
           showMessage(`${member.name.ja} を削除しました。`);
         } catch (error) {
           showError(error);
+        }
+      });
+
+      // ---- 公開 ----
+
+      async function refreshCount() {
+        try {
+          const { changes } = await api('GET', '/api/changes');
+          $('count').textContent = changes ? `未公開の変更 ${changes.count}件` : '';
+        } catch {
+          $('count').textContent = '';
+        }
+      }
+
+      function renderChanges(changes) {
+        $('changes').replaceChildren();
+        const groups = [
+          ['＋ 追加', changes.added],
+          ['✎ 修正', changes.edited],
+          ['− 削除', changes.removed],
+          ['↕ 並び順', changes.reordered],
+        ];
+        for (const [label, items] of groups) {
+          if (items.length === 0) continue;
+          const heading = document.createElement('strong');
+          heading.textContent = `${label}（${items.length}件）`;
+          const list = document.createElement('ul');
+          for (const item of items) {
+            const li = document.createElement('li');
+            li.textContent = item.text;
+            list.append(li);
+          }
+          $('changes').append(heading, list);
+        }
+      }
+
+      $('publish').addEventListener('click', async () => {
+        if (dirty) {
+          showMessage('保存していない入力があります。保存してから公開してください。', true);
+          return;
+        }
+        try {
+          const { changes } = await api('GET', '/api/changes');
+          if (!changes) {
+            showMessage('公開ボタンは、管理画面を master に取り込んだあとに使えます。', true);
+          } else if (changes.count === 0) {
+            showMessage('公開する変更はありません。');
+          } else {
+            renderChanges(changes);
+            $('publishDialog').showModal();
+          }
+        } catch (error) {
+          showError(error);
+        }
+      });
+
+      $('publishCancel').addEventListener('click', () => $('publishDialog').close());
+
+      $('publishGo').addEventListener('click', async () => {
+        $('publishGo').disabled = true;
+        $('publishGo').textContent = '公開中…';
+        try {
+          members = (await api('POST', '/api/publish')).members;
+          closeForm();
+          showMessage('GitHubに送りました。2〜3分後にサイトに反映されます。');
+        } catch (error) {
+          showError(error);
+          refreshCount();
+        } finally {
+          $('publishDialog').close();
+          $('publishGo').disabled = false;
+          $('publishGo').textContent = '公開する';
         }
       });
 
