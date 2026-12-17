@@ -3,12 +3,17 @@ import type { Localized } from '@/i18n/config';
 // サイト全体で共通の情報（研究室名・メニュー・フッター）。
 
 export const SITE = {
-  /** 研究室名（ヘッダー・フッター・ブラウザのタブに表示） */
+  /** 研究室名（ヘッダー・フッターに表示） */
   name: 'Visual Information Laboratory',
+  /** ブラウザのタブと検索結果に出るタイトル */
+  title: {
+    ja: 'Visual Information Laboratory｜京都工芸繊維大学 杜研究室',
+    en: 'Visual Information Laboratory | Du Lab, Kyoto Institute of Technology',
+  } as Localized,
   /** 検索結果などに出る説明文 */
   description: {
-    ja: '信号・画像処理、パターン認識、コンピュータービジョン、ディープラーニングにより視覚情報を扱う研究室です。',
-    en: 'We work with visual information through signal and image processing, pattern recognition, computer vision, and deep learning.',
+    ja: '京都工芸繊維大学 視覚情報研究室（Visual Information Laboratory）のサイトです。画像処理、コンピュータビジョン、ディープラーニングの研究を紹介しています。',
+    en: 'Visual Information Laboratory at Kyoto Institute of Technology. We study image processing, computer vision, and deep learning.',
   } as Localized,
 };
 
